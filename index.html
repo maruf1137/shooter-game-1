@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON OPS — 3D FPS</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="crosshair">
+    <div class="ch up"></div>
+    <div class="ch dn"></div>
+    <div class="ch lf"></div>
+    <div class="ch rt"></div>
+    <div class="ch dot"></div>
+  </div>
+
+  <div id="reddot">
+    <div class="housing"><div class="dot"></div></div>
+  </div>
+
+  <div id="vignette"></div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div class="stat"><label>SCORE</label><span id="score">0</span></div>
+      <div class="stat"><label>WAVE</label><span id="wave">1 / 5</span></div>
+      <div class="stat"><label>ENEMIES</label><span id="enemies-left">0</span></div>
+    </div>
+
+    <div id="objective">Eliminate hostiles</div>
+    <div id="banner"></div>
+    <div id="combo"></div>
+    <div id="feedback"></div>
+
+    <div id="healthbar">
+      <div id="health-fill"></div>
+      <span id="health-num">100</span>
+    </div>
+    <div id="run-indicator">▶ RUN</div>
+
+    <div id="weapon-name">RIFLE</div>
+    <div id="ammo">
+      <span id="ammo-mag">30</span><span class="sep">/</span><span id="ammo-reserve">120</span>
+    </div>
+    <div id="reload-hint">RELOAD &nbsp;[R]</div>
+    <div id="ammo-toast">+30 AMMO</div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="screen">
+    <div class="tag">Paused</div>
+    <h1>PAUSED</h1>
+    <div class="play">Click anywhere to resume</div>
+    <button id="resume-btn">RESUME</button>
+    <button id="set-open-pause" class="ghost">SETTINGS</button>
+  </div>
+
+  <!-- Settings -->
+  <div id="settings" class="screen panel">
+    <h1>SETTINGS</h1>
+    <div class="setrow"><label>Mouse Sensitivity</label><input id="set-sens" type="range" min="0.2" max="3" step="0.05"><span id="set-sens-v"></span></div>
+    <div class="setrow"><label>Field of View</label><input id="set-fov" type="range" min="60" max="100" step="1"><span id="set-fov-v"></span></div>
+    <div class="setrow"><label>Volume</label><input id="set-vol" type="range" min="0" max="1" step="0.05"><span id="set-vol-v"></span></div>
+    <div class="setrow"><label>Invert Y-axis</label><input id="set-invert" type="checkbox"></div>
+    <div class="setrow"><label>Bloom (quality)</label><input id="set-bloom" type="checkbox"></div>
+    <button id="set-back">BACK</button>
+  </div>
+
+  <!-- Game over (lose) -->
+  <div id="gameover" class="screen">
+    <div class="tag">You died</div>
+    <h1>GAME <span>OVER</span></h1>
+    <div class="final">SCORE &nbsp; <b id="final-score">0</b> &nbsp;·&nbsp; WAVE &nbsp; <b id="final-wave">1</b> &nbsp;·&nbsp; BEST &nbsp; <b id="final-best">0</b></div>
+    <button id="play-again">RETRY MISSION</button>
+  </div>
+
+  <!-- Victory (win) -->
+  <div id="victory" class="screen">
+    <div class="tag win">Mission accomplished</div>
+    <h1>MISSION <span class="g">COMPLETE</span></h1>
+    <div class="final">FINAL SCORE &nbsp; <b id="win-score">0</b> &nbsp;·&nbsp; BEST &nbsp; <b id="win-best">0</b></div>
+    <button id="play-again-win">PLAY AGAIN</button>
+  </div>
+
+  <!-- Start menu -->
+  <div id="overlay">
+    <div class="tag">Operation</div>
+    <h1>NEON <span>OPS</span></h1>
+    <div class="briefing">
+      <b>MISSION:</b> Eliminate all hostile forces across <b>5 escalating waves</b>.
+      Survive to complete the operation.
+    </div>
+    <div class="play">Click to deploy &nbsp;·&nbsp; <b>Esc</b> to pause</div>
+    <div class="map-select">
+      <span class="map-label">MAP</span>
+      <button id="map-0" class="mapbtn active">Arena</button>
+      <button id="map-1" class="mapbtn">Warzone</button>
+    </div>
+    <div class="menu-best">BEST SCORE &nbsp; <b id="menu-best">0</b></div>
+    <button id="set-open-menu" class="ghost">SETTINGS</button>
+    <div id="controls">
+      <b>Move</b><span>W A S D</span>
+      <b>Look</b><span>Mouse</span>
+      <b>Fire</b><span>Left Click (hold)</span>
+      <b>Scope</b><span>Right Click (toggle)</span>
+      <b>Weapons</b><span>1–4 / Mouse Wheel</span>
+      <b>Reload</b><span>R (auto when empty)</span>
+      <b>Run</b><span>Hold Shift</span>
+      <b>Jump</b><span>Space</span>
+      <b>Crouch</b><span>Left Ctrl / C</span>
+      <b>Mute</b><span>M</span>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
